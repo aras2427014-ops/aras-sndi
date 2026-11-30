@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زمانزان | وەرگێڕانا زمانان بۆ کوردی بادینی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Motion Graphics Background -->
+  <div class="bg-canvas">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="cyber-grid"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Top Creator Banner -->
+  <header class="creator-banner">
+    <div class="creator-badge">
+      <span class="code-icon" aria-hidden="true">&lt;/&gt;</span>
+      <span class="creator-text">هاتیە دروست کرن ژلایێ <strong>ئاراس سندی</strong> ڤە</span>
+    </div>
+    <button id="openKeyModalBtn" class="key-btn" title="ڕێکخستنا کلیلا سێرڤەری">
+      <span class="key-dot" id="keyStatusDot"></span>
+      <span>کلیلا سێرڤەری</span>
+    </button>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-wrapper">
+    <!-- Hero Brand -->
+    <section class="hero-section">
+      <div class="logo-ring">
+        <div class="logo-core">ز</div>
+      </div>
+      <h1 class="app-title">زمانزان</h1>
+      <p class="app-subtitle">سیستەمێ زیرەک یێ وەرگێڕانا هەمی زمانێن جیهانی بۆ کوردی بادینی</p>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="textTab">📝 دەق</button>
+      <button class="tab-btn" data-tab="voiceTab">🎙️ دەنگ</button>
+      <button class="tab-btn" data-tab="imageTab">🖼️ وێنە</button>
+      <button class="tab-btn" data-tab="fileTab">📄 فایل</button>
+      <button class="tab-btn" data-tab="dictTab">📚 فەرهەنگ</button>
+      <button class="tab-btn" data-tab="historyTab">🕒 مێژوو</button>
+    </nav>
+
+    <!-- TAB 1: TEXT TRANSLATION -->
+    <section id="textTab" class="tab-panel active">
+      <div class="controls-bar">
+        <div class="select-group">
+          <label for="sourceLang">زمانێ ژێدەر:</label>
+          <select id="sourceLang">
+            <option value="auto">دیارکرنا ئۆتۆماتیکی</option>
+            <option value="English">ئینگلیزی (English)</option>
+            <option value="Arabic">عەرەبی (العربية)</option>
+            <option value="Turkish">تورکی (Türkçe)</option>
+            <option value="Persian">فارسی (فارسی)</option>
+            <option value="German">ئەڵمانی (Deutsch)</option>
+            <option value="French">فەرەنسی (Français)</option>
+            <option value="Spanish">ئیسپانی (Español)</option>
+            <option value="Russian">ڕووسی (Русский)</option>
+          </select>
+        </div>
+
+        <div class="arrow-badge">➔ کوردی بادینی</div>
+
+        <div class="select-group">
+          <label for="toneSelect">شێوازێ وەرگێڕانێ:</label>
+          <select id="toneSelect">
+            <option value="ڕۆژانە و سروشتی">ڕۆژانە و سروشتی</option>
+            <option value="فەرمی و ئیداری">فەرمی و ئیداری</option>
+            <option value="ئەدەبی و جوان">ئەدەبی و جوان</option>
+            <option value="ئەکادیمی و زانستی">ئەکادیمی و زانستی</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="translator-grid">
+        <div class="glass-box">
+          <div class="box-header">
+            <span>نڤیسینا خۆ ل ڤێرە بنڤیسە</span>
+            <button class="mini-btn" id="clearTextBtn">پاقژکرن ✕</button>
+          </div>
+          <textarea id="sourceText" placeholder="دەقێ خۆ ب هەر زمانەکی ل ڤێرە بنڤیسە یان پەیست بکە..."></textarea>
+          <div class="box-footer">
+            <span id="charCount">0 پیت</span>
+            <button id="translateTextBtn" class="primary-glow-btn">
+              <span>وەرگێڕان بۆ بادینی</span>
+              <span class="spark">✦</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-box output-box">
+          <div class="box-header">
+            <span>وەرگێڕان ب کوردی بادینی</span>
+            <div class="action-icons">
+              <button class="mini-btn" id="speakOutputBtn" title="گوهداریکرن">🔊</button>
+              <button class="mini-btn" id="copyOutputBtn" title="کۆپیکرن">📋 کۆپی</button>
+            </div>
+          </div>
+          <div id="outputText" class="output-area" aria-live="polite">
+            <span class="placeholder-hint">ئەنجامێ وەرگێڕانێ دێ ل ڤێرە دیار بیت...</span>
+          </div>
+          <div class="box-footer">
+            <span id="statusIndicator" class="status-text">ئامادەیە</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOICE TRANSLATION -->
+    <section id="voiceTab" class="tab-panel">
+      <div class="glass-box center-panel">
+        <h3>وەرگێڕانا دەنگی یا ڕاستەوخۆ</h3>
+        <p class="muted-text">دوگمەیا مایکرۆفۆنی داگرە و باخڤە، سیستەم دێ ئێکسەر کەتە کوردی بادینی</p>
+        
+        <div class="mic-stage">
+          <div class="wave-ring" id="waveRing1"></div>
+          <div class="wave-ring" id="waveRing2"></div>
+          <button id="recordBtn" class="mic-circle-btn" aria-label="تۆمارکرنا دەنگی">🎙️</button>
+        </div>
+        <div id="voiceStatus" class="voice-status">بۆ ئاخفتنێ کلیک ل سەر مایکرۆفۆنی بکە</div>
+
+        <div class="voice-results">
+          <div class="sub-card">
+            <small>دەقێ هاتیە گۆتن:</small>
+            <p id="recognizedSpeech">---</p>
+          </div>
+          <div class="sub-card highlight-card">
+            <small>وەرگێڕان ب کوردی بادینی:</small>
+            <p id="voiceTranslation">---</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IMAGE OCR TRANSLATION -->
+    <section id="imageTab" class="tab-panel">
+      <div class="glass-box center-panel">
+        <h3>خاندن و وەرگێڕانا وێنەیان (OCR)</h3>
+        <p class="muted-text">وێنەیەکێ بگرە یان باربکە داکو هەمی نڤیسینێن دناڤ دا ببنە کوردی بادینی</p>
+        
+        <label class="upload-zone" for="imageInput">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="upload-icon">📸</div>
+          <span>کلیک بکە بۆ هەلبژارتنا وێنەی</span>
+        </label>
+
+        <div id="imagePreviewWrapper" class="preview-wrapper hidden">
+          <div class="scanner-container">
+            <img id="imagePreview" alt="پێشبینینا وێنەی" />
+            <div class="laser-line" id="laserLine"></div>
+          </div>
+          <button id="translateImageBtn" class="primary-glow-btn">سکێنکرن و وەرگێڕانا وێنەی</button>
+        </div>
+
+        <div class="sub-card highlight-card full-w">
+          <small>نڤیسینا وەرگێڕای ژ وێنەی:</small>
+          <div id="imageOutput" class="output-area">---</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FILE TRANSLATION -->
+    <section id="fileTab" class="tab-panel">
+      <div class="glass-box center-panel">
+        <h3>وەرگێڕانا فایل و بەڵگەنامەیان</h3>
+        <p class="muted-text">پشتەڤانیا فایلێن (.txt, .md, .csv, .json, .srt) دکەت</p>
+        
+        <label class="upload-zone" for="docFileInput">
+          <input type="file" id="docFileInput" accept=".txt,.md,.csv,.json,.srt,.html" hidden />
+          <div class="upload-icon">📂</div>
+          <span id="fileNameLabel">فایلەکێ هەلبژێرە بۆ وەرگێڕانێ</span>
+        </label>
+
+        <div class="file-actions">
+          <button id="translateFileBtn" class="primary-glow-btn" disabled>وەرگێڕانا فایلی</button>
+          <button id="downloadFileBtn" class="secondary-btn" disabled>دابەزاندنا فایلێ وەرگێڕای ⬇️</button>
+        </div>
+
+        <div class="sub-card highlight-card full-w">
+          <small>پێشبینینا ناڤەڕۆکێ وەرگێڕای:</small>
+          <div id="fileOutput" class="output-area">---</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DICTIONARY -->
+    <section id="dictTab" class="tab-panel">
+      <div class="glass-box">
+        <h3>فەرهەنگ و ڕامانا پەیڤان ب بادینی</h3>
+        <div class="search-bar">
+          <input type="text" id="dictQuery" placeholder="پەیڤەکێ بنڤیسە بۆ دیتنا ڕامان، هاوواتا، و نموونەیان..." />
+          <button id="searchDictBtn" class="primary-glow-btn">لێگەڕیان 🔍</button>
+        </div>
+        <div id="dictOutput" class="output-area dict-result">
+          <span class="placeholder-hint">هەر پەیڤەکێ ل سەری بنڤیسە داکو شرۆڤە و ڕامانا وێ ب کوردی بادینی ببینی.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: HISTORY -->
+    <section id="historyTab" class="tab-panel">
+      <div class="glass-box">
+        <div class="box-header">
+          <h3>مێژوویا وەرگێڕانێن تە</h3>
+          <button id="clearHistoryBtn" class="mini-btn">ژێبرنا هەمیان 🗑️</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- API Key Configuration Modal -->
+  <div id="keyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔑 ڕێکخستنا کلیلا سێرڤەری</h3>
+        <button id="closeKeyModalBtn" class="close-btn">✕</button>
+      </div>
+      <p class="modal-desc">
+        کلیلا تایبەت یا خزمەتگوزاریا وەرگێڕانێ ل ڤێرە دابنێ داکو سیستەم ل دەڤ هەمی بکارهێنەران ب شێوەیەکێ بێ سنوور کاربکەت:
+      </p>
+      <label for="apiKeyInput" class="input-label">کلیلا خزمەتگوزاریێ (Service Key):</label>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." dir="ltr" />
+      <div class="modal-actions">
+        <button id="saveKeyBtn" class="primary-glow-btn">پاراستنا کلیلی</button>
+        <button id="removeKeyBtn" class="secondary-btn">لابرنا کلیلی</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
